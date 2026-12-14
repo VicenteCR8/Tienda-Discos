@@ -2,7 +2,7 @@ module cl.duoc.tiendadiscos {
     requires javafx.controls;
     requires javafx.fxml;
     requires java.sql;
-    requires mysql.connector.j;
+    requires org.xerial.sqlitejdbc;
 
     opens cl.duoc.tiendadiscos to javafx.fxml;
     opens cl.duoc.tiendadiscos.controller to javafx.fxml;

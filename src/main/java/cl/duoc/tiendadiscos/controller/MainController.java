@@ -208,6 +208,7 @@ public class MainController {
         try {
             FXMLLoader loader = new FXMLLoader(App.class.getResource("view/clientes-view.fxml"));
             Stage ventana = new Stage();
+            ventana.getIcons().add(new Image(App.class.getResource("view/icono.png").toString()));
             ventana.setTitle("Clientes");
             ventana.setScene(new Scene(loader.load()));
             ClienteController controller = loader.getController();
@@ -223,6 +224,7 @@ public class MainController {
         try {
             FXMLLoader loader = new FXMLLoader(App.class.getResource("view/disco-form-view.fxml"));
             Stage ventana = new Stage();
+            ventana.getIcons().add(new Image(App.class.getResource("view/icono.png").toString()));
             ventana.setScene(new Scene(loader.load()));
             DiscoFormController formulario = loader.getController();
             formulario.iniciar(discoRepository, clienteRepository, disco);
@@ -255,7 +257,7 @@ public class MainController {
             discos.setAll(discoRepository.listar());
         } catch (PersistenciaException e) {
             discos.clear();
-            mostrarError(e.getMessage() + " Revisa que MySQL esté iniciado.");
+            mostrarError(e.getMessage());
         }
         actualizarIndicadores();
     }

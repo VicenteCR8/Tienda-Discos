@@ -1,5 +1,6 @@
 target/
 instalador/
+*.db
 
 .idea/
 *.iml
