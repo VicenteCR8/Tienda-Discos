@@ -34,12 +34,10 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.Locale;
 import java.util.Optional;
 
 public class MainController {
 
-    private static final Locale LOCALE_CL = Locale.forLanguageTag("es-CL");
     private static final String TODOS = "Todos";
 
     private DiscoRepository discoRepository;
@@ -376,7 +374,7 @@ public class MainController {
     }
 
     private String formatearPrecio(double precio) {
-        return String.format(LOCALE_CL, "$%,.0f", precio);
+        return String.format("$%,.0f", precio).replace(",", ".");
     }
 
     private void mostrarExito(String mensaje) {
