@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.tiendadiscos.controller.ClienteController"
+      stylesheets="@estilos.css" styleClass="fondo"
+      spacing="12" prefWidth="1000" prefHeight="520">
+    <padding>
+        <Insets top="16" right="16" bottom="16" left="16"/>
+    </padding>
+
+    <Label text="Clientes" styleClass="titulo"/>
+
+    <HBox spacing="14" VBox.vgrow="ALWAYS" alignment="TOP_LEFT">
+
+        <VBox spacing="10" prefWidth="340" minWidth="340" maxHeight="-Infinity" styleClass="panel">
+            <Label text="Datos del cliente" styleClass="seccion"/>
+            <GridPane hgap="10" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="80"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                <Label text="RUT" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtRut" promptText="12345678-9" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Nombre" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtNombre" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                <Label text="Teléfono" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtTelefono" promptText="912345678" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <Separator/>
+            <HBox spacing="8">
+                <Button fx:id="btnRegistrar" text="Registrar" defaultButton="true"
+                        onAction="#onRegistrar" styleClass="boton-principal"/>
+                <Button fx:id="btnCancelar" text="Cancelar edición" onAction="#onCancelar"/>
+            </HBox>
+            <Label text="Cada cliente puede tener hasta 3 discos sin entregar. Un cliente con discos no se puede eliminar." wrapText="true" styleClass="nota"/>
+        </VBox>
+
+        <VBox spacing="8" HBox.hgrow="ALWAYS" styleClass="panel">
+            <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+                    <TableColumn fx:id="colRut" text="RUT" prefWidth="130"/>
+                    <TableColumn fx:id="colNombre" text="Nombre" prefWidth="250"/>
+                    <TableColumn fx:id="colTelefono" text="Teléfono" prefWidth="130"/>
+                </columns>
+            </TableView>
+            <HBox spacing="8">
+                <Button text="Editar" onAction="#onEditar"/>
+                <Button text="Eliminar" onAction="#onEliminar" styleClass="boton-peligro"/>
+            </HBox>
+        </VBox>
+    </HBox>
+
+    <Label fx:id="lblMensaje" maxWidth="Infinity" minHeight="34" wrapText="true"/>
+</VBox>

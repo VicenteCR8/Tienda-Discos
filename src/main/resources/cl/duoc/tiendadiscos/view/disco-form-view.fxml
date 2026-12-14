@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.tiendadiscos.controller.DiscoFormController"
+      stylesheets="@estilos.css" styleClass="fondo"
+      spacing="12" prefWidth="830" prefHeight="580">
+    <padding>
+        <Insets top="16" right="16" bottom="16" left="16"/>
+    </padding>
+
+    <Label fx:id="lblTitulo" text="Registrar disco" styleClass="titulo"/>
+
+    <HBox spacing="14" VBox.vgrow="ALWAYS">
+
+        <VBox spacing="10" HBox.hgrow="ALWAYS" styleClass="panel">
+            <Label text="Datos del disco" styleClass="seccion"/>
+            <GridPane hgap="10" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="130"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                <Label text="Formato" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cbTipo" promptText="Seleccione" maxWidth="Infinity"
+                          GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Código" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtCodigo" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                <Label text="Canción" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtCancion" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                <Label text="Artista" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtArtista" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                <Label text="Año" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtAnio" promptText="1950 a 2026" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                <Label text="Cliente" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                <HBox spacing="6" GridPane.rowIndex="5" GridPane.columnIndex="1">
+                    <ComboBox fx:id="cbCliente" promptText="Seleccione cliente" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                    <Button text="Nuevo cliente" onAction="#onNuevoCliente" minWidth="110"/>
+                </HBox>
+            </GridPane>
+
+            <Separator/>
+            <Label text="Datos del vinilo" styleClass="seccion"/>
+            <GridPane hgap="10" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="130"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                <Label text="Sello" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtSello" promptText="Máximo 40 caracteres" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+            </GridPane>
+            <HBox spacing="18">
+                <CheckBox fx:id="chkEdicionLimitada" text="Edición limitada" minWidth="150"/>
+                <CheckBox fx:id="chkFirmado" text="Firmado por el artista" minWidth="190"/>
+            </HBox>
+
+            <Separator/>
+            <Label text="Datos del CD" styleClass="seccion"/>
+            <GridPane hgap="10" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="130"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                <Label text="Cantidad de discos" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtCantidadDiscos" promptText="1 a 4" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Edición" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cbEdicion" promptText="Seleccione" maxWidth="Infinity"
+                          GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            </GridPane>
+        </VBox>
+
+        <VBox spacing="10" prefWidth="230" minWidth="230" styleClass="panel">
+            <Label text="Portada" styleClass="seccion"/>
+            <StackPane styleClass="marco-imagen" prefHeight="200" minHeight="200">
+                <ImageView fx:id="imgPortada" fitWidth="180" fitHeight="180" preserveRatio="true" smooth="true"/>
+            </StackPane>
+            <Button text="Elegir portada" onAction="#onElegirPortada" maxWidth="Infinity"/>
+            <Label text="La portada es obligatoria." wrapText="true" styleClass="nota"/>
+
+            <Separator/>
+            <Label fx:id="lblEstado" wrapText="true" styleClass="estado-actual"/>
+        </VBox>
+    </HBox>
+
+    <HBox spacing="8">
+        <Button fx:id="btnGuardar" text="Registrar" defaultButton="true"
+                onAction="#onGuardar" styleClass="boton-principal"/>
+        <Button text="Cancelar" cancelButton="true" onAction="#onCancelar"/>
+    </HBox>
+
+    <Label fx:id="lblMensaje" maxWidth="Infinity" minHeight="34" wrapText="true"/>
+</VBox>
