@@ -162,6 +162,7 @@ public class DiscoFormController {
         try {
             FXMLLoader loader = new FXMLLoader(App.class.getResource("view/clientes-view.fxml"));
             Stage ventana = new Stage();
+            ventana.getIcons().add(new Image(App.class.getResource("view/icono.png").toString()));
             ventana.setTitle("Clientes");
             ventana.setScene(new Scene(loader.load()));
             ClienteController controller = loader.getController();

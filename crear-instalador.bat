@@ -13,6 +13,7 @@ xcopy /E /I /Y media target\libs\media >nul
   --input target\libs ^
   --main-jar tiendadiscos-1.0.jar ^
   --main-class cl.duoc.tiendadiscos.Launcher ^
+  --icon icono.ico ^
   --dest instalador ^
   --win-per-user-install ^
   --win-shortcut ^
