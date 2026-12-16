@@ -16,4 +16,3 @@ public interface ClienteDAO {
 
     void eliminar(int id) throws PersistenciaException;
 }
- 
